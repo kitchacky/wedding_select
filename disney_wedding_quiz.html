@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ あなたの夢の結婚式診断 ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a227;
+    --gold-light: #f0d060;
+    --gold-pale: #fff8e1;
+    --navy: #0a1628;
+    --navy-mid: #112244;
+    --midnight: #060e1f;
+    --star: #fffbe8;
+    --rose: #e8bfcf;
+    --magic: #7b5ea7;
+    --magic-light: #b89fd8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--midnight);
+    color: var(--star);
+    font-family: 'Noto Serif JP', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='18' font-size='18'%3E✨%3C/text%3E%3C/svg%3E"), auto;
+  }
+
+  /* ===== STARFIELD ===== */
+  .starfield {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* ===== MAGIC DUST ===== */
+  .magic-dust {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    animation: dustFade 1s ease-out forwards;
+  }
+  @keyframes dustFade {
+    0%   { opacity: 1; transform: scale(1) translateY(0); }
+    100% { opacity: 0; transform: scale(0) translateY(-30px); }
+  }
+
+  /* ===== LAYOUT ===== */
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    text-align: center;
+    margin-bottom: 60px;
+    animation: fadeDown 1.2s ease both;
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .crown-icon {
+    font-size: 52px;
+    display: block;
+    margin-bottom: 12px;
+    animation: floatCrown 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px var(--gold));
+  }
+  @keyframes floatCrown {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50%       { transform: translateY(-10px) rotate(3deg); }
+  }
+  .header-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--magic-light);
+    letter-spacing: 0.2em;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(1.5rem, 5vw, 2.6rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--magic-light), var(--gold-light));
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s ease infinite;
+    line-height: 1.3;
+    text-shadow: none;
+  }
+  @keyframes shimmer {
+    0%,100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+  }
+  .header-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 20px auto;
+    width: fit-content;
+  }
+  .header-divider::before, .header-divider::after {
+    content: '';
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .header-divider::after {
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .header-p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: rgba(255,248,225,0.75);
+    line-height: 1.9;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* ===== PROGRESS ===== */
+  .progress-wrap {
+    margin-bottom: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .progress-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+  }
+  .progress-bar-bg {
+    width: 100%;
+    max-width: 440px;
+    height: 6px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--magic), var(--gold-light));
+    border-radius: 99px;
+    transition: width 0.6s cubic-bezier(.4,0,.2,1);
+    box-shadow: 0 0 10px var(--gold);
+  }
+  .progress-stars {
+    display: flex;
+    gap: 10px;
+  }
+  .progress-star {
+    font-size: 18px;
+    transition: all 0.4s ease;
+    filter: grayscale(1) brightness(0.4);
+  }
+  .progress-star.lit {
+    filter: grayscale(0) brightness(1.2) drop-shadow(0 0 6px gold);
+    animation: popStar 0.4s ease;
+  }
+  @keyframes popStar { 0%{transform:scale(1)} 50%{transform:scale(1.6)} 100%{transform:scale(1)} }
+
+  /* ===== QUESTION CARD ===== */
+  .question-card {
+    background: linear-gradient(145deg, rgba(17,34,68,0.9), rgba(10,22,40,0.95));
+    border: 1px solid rgba(201,162,39,0.25);
+    border-radius: 24px;
+    padding: 44px 40px;
+    box-shadow:
+      0 0 60px rgba(123,94,167,0.08),
+      0 4px 40px rgba(0,0,0,0.6),
+      inset 0 1px 0 rgba(255,248,225,0.05);
+    position: relative;
+    overflow: hidden;
+    animation: cardIn 0.7s cubic-bezier(.4,0,.2,1) both;
+  }
+  @keyframes cardIn {
+    from { opacity:0; transform: translateY(24px) scale(0.98); }
+    to   { opacity:1; transform: translateY(0) scale(1); }
+  }
+  .card-glow {
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(123,94,167,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .q-number {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .q-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.25rem, 3.5vw, 1.65rem);
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--star);
+    margin-bottom: 8px;
+  }
+  .q-sub {
+    font-size: 0.82rem;
+    color: rgba(255,248,225,0.45);
+    margin-bottom: 32px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+
+  /* ===== OPTIONS ===== */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 22px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,162,39,0.18);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.95rem;
+    color: rgba(255,248,225,0.85);
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+  .option::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,162,39,0.06), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .option:hover { border-color: rgba(201,162,39,0.5); color: white; transform: translateX(4px); }
+  .option:hover::before { opacity: 1; }
+  .option.selected {
+    border-color: var(--gold);
+    background: rgba(201,162,39,0.1);
+    color: white;
+    box-shadow: 0 0 20px rgba(201,162,39,0.15), inset 0 0 20px rgba(201,162,39,0.05);
+  }
+  .option.selected::before { opacity: 1; }
+  .option-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    width: 32px;
+    text-align: center;
+    filter: drop-shadow(0 0 4px rgba(201,162,39,0.4));
+  }
+  .check-circle {
+    width: 20px; height: 20px;
+    border: 1.5px solid rgba(201,162,39,0.4);
+    border-radius: 50%;
+    margin-left: auto;
+    flex-shrink: 0;
+    transition: all 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .option.selected .check-circle {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+  .option.selected .check-circle::after {
+    content: '✓';
+    font-size: 11px;
+    color: var(--midnight);
+    font-weight: bold;
+  }
+
+  /* ===== NEXT BUTTON ===== */
+  .btn-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 36px;
+  }
+  .btn-next {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    color: var(--midnight);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    border: none;
+    padding: 16px 52px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 24px rgba(201,162,39,0.35), 0 0 0 0 rgba(201,162,39,0.4);
+    position: relative;
+    overflow: hidden;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .btn-next.active {
+    opacity: 1;
+    pointer-events: auto;
+    animation: pulse 2.5s ease infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 4px 24px rgba(201,162,39,0.35), 0 0 0 0 rgba(201,162,39,0.4); }
+    50%      { box-shadow: 0 4px 32px rgba(201,162,39,0.5), 0 0 0 12px rgba(201,162,39,0); }
+  }
+  .btn-next:hover.active { transform: translateY(-2px) scale(1.03); }
+  .btn-next::after {
+    content: ' ✨';
+  }
+
+  /* ===== RESULT ===== */
+  .result-card {
+    display: none;
+    animation: cardIn 1s ease both;
+    text-align: center;
+  }
+  .result-card.show { display: block; }
+
+  .result-badge {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--gold);
+    border: 1px solid rgba(201,162,39,0.3);
+    padding: 5px 18px;
+    border-radius: 99px;
+    margin-bottom: 24px;
+    letter-spacing: 0.2em;
+    background: rgba(201,162,39,0.06);
+  }
+  .result-venue-name {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(1.3rem, 4.5vw, 2rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--magic-light));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s ease infinite;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  .result-venue-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: rgba(255,248,225,0.5);
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 32px;
+  }
+  .result-castle {
+    font-size: 90px;
+    display: block;
+    margin: 0 auto 28px;
+    animation: floatCastle 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgba(201,162,39,0.5));
+  }
+  @keyframes floatCastle {
+    0%,100%{transform:translateY(0) scale(1)}
+    50%{transform:translateY(-14px) scale(1.03)}
+  }
+
+  .result-img-box {
+    background: linear-gradient(145deg, rgba(17,34,68,0.95), rgba(10,22,40,0.98));
+    border: 1px solid rgba(201,162,39,0.3);
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(123,94,167,0.1), 0 4px 40px rgba(0,0,0,0.6);
+  }
+  .result-img-box::before {
+    content:'';
+    position:absolute;
+    top:-100px;left:50%;
+    transform:translateX(-50%);
+    width:400px;height:400px;
+    background: radial-gradient(circle, rgba(201,162,39,0.06) 0%, transparent 65%);
+    pointer-events:none;
+  }
+  .result-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 26px;
+  }
+  .result-tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    color: var(--gold-light);
+    background: rgba(201,162,39,0.1);
+    border: 1px solid rgba(201,162,39,0.25);
+    padding: 4px 14px;
+    border-radius: 99px;
+    letter-spacing: 0.1em;
+  }
+  .result-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    line-height: 2;
+    color: rgba(255,248,225,0.82);
+    text-align: left;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 28px 0;
+  }
+  .feature-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,162,39,0.15);
+    border-radius: 12px;
+    padding: 18px 16px;
+    text-align: left;
+  }
+  .feature-icon { font-size: 1.6rem; display: block; margin-bottom: 8px; }
+  .feature-title {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .feature-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.88rem;
+    color: rgba(255,248,225,0.65);
+    line-height: 1.6;
+  }
+
+  .result-cta {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-cta {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--midnight);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    border: none;
+    padding: 18px 52px;
+    border-radius: 99px;
+    cursor: pointer;
+    box-shadow: 0 4px 24px rgba(201,162,39,0.4);
+    transition: all 0.3s;
+  }
+  .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,162,39,0.5); }
+  .btn-retry {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: rgba(255,248,225,0.4);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .btn-retry:hover { color: rgba(255,248,225,0.8); }
+
+  /* ===== FIREWORKS ===== */
+  .firework {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+  }
+  .fw-particle {
+    position: absolute;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    animation: fwFly var(--dur) ease-out forwards;
+  }
+  @keyframes fwFly {
+    0%   { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+  }
+
+  /* ===== DECORATIVE ===== */
+  .corner-deco {
+    position: fixed;
+    font-size: 28px;
+    opacity: 0.12;
+    pointer-events: none;
+    animation: cornerFloat 6s ease-in-out infinite;
+    z-index: 0;
+  }
+  .corner-deco:nth-child(1) { top: 20px; left: 20px; animation-delay: 0s; }
+  .corner-deco:nth-child(2) { top: 20px; right: 20px; animation-delay: 1.5s; }
+  .corner-deco:nth-child(3) { bottom: 60px; left: 20px; animation-delay: 3s; }
+  .corner-deco:nth-child(4) { bottom: 60px; right: 20px; animation-delay: 4.5s; }
+  @keyframes cornerFloat {
+    0%,100%{transform:translateY(0) rotate(0)}
+    50%{transform:translateY(-12px) rotate(10deg)}
+  }
+
+  @media (max-width: 560px) {
+    .question-card { padding: 30px 22px; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .result-img-box { padding: 24px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Corner deco -->
+<div class="corner-deco">⚜️</div>
+<div class="corner-deco">⚜️</div>
+<div class="corner-deco">⚜️</div>
+<div class="corner-deco">⚜️</div>
+
+<!-- Starfield -->
+<div class="starfield" id="starfield"></div>
+
+<div class="container">
+
+  <!-- Header -->
+  <header class="header">
+    <span class="crown-icon">👑</span>
+    <div class="header-sub">✦ Magical Wedding Diagnosis ✦</div>
+    <h1>あなたの夢の<br>結婚式を見つけよう</h1>
+    <div class="header-divider">✦</div>
+    <p class="header-p">
+      いくつかの質問に答えるだけで、<br>
+      あなたにぴったりの「魔法の式場」が見つかります。<br>
+      <em style="color:var(--magic-light); font-family:'Cormorant Garamond',serif;">さあ、夢の扉を開いて…</em>
+    </p>
+  </header>
+
+  <!-- Progress -->
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-label" id="progressLabel">Question 1 / 5</div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill" style="width:20%"></div>
+    </div>
+    <div class="progress-stars" id="progressStars">
+      <span class="progress-star" data-i="0">⭐</span>
+      <span class="progress-star" data-i="1">⭐</span>
+      <span class="progress-star" data-i="2">⭐</span>
+      <span class="progress-star" data-i="3">⭐</span>
+      <span class="progress-star" data-i="4">⭐</span>
+    </div>
+  </div>
+
+  <!-- Quiz -->
+  <div id="quizArea"></div>
+
+  <!-- Result -->
+  <div class="result-card" id="resultCard">
+    <div class="result-badge">✨ Your Perfect Venue ✨</div>
+    <div class="result-castle">🏰</div>
+    <div class="result-venue-name">ディズニーアンバサダー®ホテル<br>ブライダル</div>
+    <div class="result-venue-en">Disney Ambassador® Hotel Bridal</div>
+
+    <div class="result-img-box">
+      <div class="result-tag-row">
+        <span class="result-tag">🏰 テーマパーク内</span>
+        <span class="result-tag">✨ 魔法の空間</span>
+        <span class="result-tag">🎭 エンターテイメント</span>
+        <span class="result-tag">🌹 プリンセス体験</span>
+        <span class="result-tag">💫 非日常感</span>
+      </div>
+
+      <p class="result-desc">
+        東京ディズニーリゾート®に隣接し、まるでディズニー映画の世界に迷い込んだような夢の空間。
+        ミッキーマウスをはじめとするディズニーキャラクターがお祝いに駆けつけ、
+        ゲストひとりひとりが忘れられない「魔法の一日」を体験できます。<br><br>
+        ディズニーのアイコニックなモチーフに彩られた会場で、
+        プリンセスのドレスをまとい、特別なウェディングケーキや
+        ウィッシングスターのデコレーションに包まれた至福のひとときを。
+        毎年 <strong style="color:var(--gold-light)">1,000組以上</strong> のカップルが選ぶ、日本最高峰の"夢の式場"です。
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-item">
+          <span class="feature-icon">🎠</span>
+          <div class="feature-title">Character Greeting</div>
+          <div class="feature-desc">ミッキー＆ミニーをはじめ、人気キャラクターがウェディングを祝福</div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🏰</span>
+          <div class="feature-title">Fantasy Venue</div>
+          <div class="feature-desc">シンデレラ城を望む幻想的なチャペルで永遠の誓いを</div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🎆</span>
+          <div class="feature-title">Special Experience</div>
+          <div class="feature-desc">パーク内専用フォトスポット＆夜のファイヤーワークスで演出</div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🌟</span>
+          <div class="feature-title">All-inclusive Magic</div>
+          <div class="feature-desc">衣装・装花・料理・演出がすべてディズニーブランドで統一</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-cta">
+      <button class="btn-cta" onclick="openDisney()">🏰 公式サイトを見る</button>
+      <button class="btn-retry" onclick="restart()">もう一度診断する</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  {
+    q: "理想の結婚式の雰囲気は？",
+    sub: "ふたりの世界観を教えてください",
+    options: [
+      { icon: "✨", text: "夢のような非日常的な空間で、現実を忘れてしまいたい" },
+      { icon: "🎭", text: "ゲストも楽しめる、エンターテイメント感あふれる式" },
+      { icon: "💫", text: "一生忘れられない、他にはない特別すぎる体験" },
+      { icon: "🌹", text: "映画やお話の中に入り込んだような、物語の世界観" },
+    ]
+  },
+  {
+    q: "普段いちばんテンションが上がるのは？",
+    sub: "あなたの「好き」を教えてください",
+    options: [
+      { icon: "🎢", text: "テーマパークのアトラクション！わくわくが止まらない" },
+      { icon: "🐭", text: "大好きなキャラクターやアニメの世界" },
+      { icon: "🪄", text: "魔法やファンタジーの世界観・おとぎ話" },
+      { icon: "🎇", text: "夜空の花火やイルミネーション、煌めく光の演出" },
+    ]
+  },
+  {
+    q: "結婚式でいちばん大切にしたいことは？",
+    sub: "優先順位を教えてください",
+    options: [
+      { icon: "👰", text: "主役として最高にきらびやかな瞬間を過ごしたい" },
+      { icon: "🥂", text: "ゲストに最高の「おもてなし」と感動を届けたい" },
+      { icon: "📸", text: "一瞬一瞬が絵になる、フォトジェニックな空間" },
+      { icon: "🎵", text: "音楽・パフォーマンス・サプライズ演出で盛り上がりたい" },
+    ]
+  },
+  {
+    q: "もし結婚式テーマを選ぶなら？",
+    sub: "直感で選んでみてください",
+    options: [
+      { icon: "🏰", text: "プリンセスとお城──シンデレラストーリー" },
+      { icon: "🌊", text: "海の底の宮殿──マーメイドフェアリーテール" },
+      { icon: "🌌", text: "星空と宇宙──果てしない夢と冒険" },
+      { icon: "🦁", text: "大自然の王国──壮大な生命と愛の讃歌" },
+    ]
+  },
+  {
+    q: "式後、ゲストに言われたい言葉は？",
+    sub: "あなたが叶えたい「感動」を教えてください",
+    options: [
+      { icon: "🌟", text: "「こんな結婚式、生まれて初めて見た！」と驚かせたい" },
+      { icon: "😭", text: "「感動して泣いてしまった」と心を揺さぶりたい" },
+      { icon: "🎉", text: "「最高に楽しかった！また来たい」と笑顔で帰ってほしい" },
+      { icon: "🪄", text: "「まるで魔法にかかったみたい」と言わせたい" },
+    ]
+  }
+];
+
+let current = 0;
+let selected = Array(questions.length).fill(null);
+
+function render() {
+  const area = document.getElementById('quizArea');
+  const q = questions[current];
+  area.innerHTML = `
+    <div class="question-card" id="qCard">
+      <div class="card-glow"></div>
+      <span class="q-number">Question ${current + 1} of ${questions.length}</span>
+      <div class="q-text">${q.q}</div>
+      <div class="q-sub">${q.sub}</div>
+      <div class="options" id="options">
+        ${q.options.map((o,i) => `
+          <button class="option ${selected[current]===i?'selected':''}" onclick="select(${i})">
+            <span class="option-icon">${o.icon}</span>
+            <span>${o.text}</span>
+            <span class="check-circle"></span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="btn-wrap">
+        <button class="btn-next ${selected[current]!==null?'active':''}" id="btnNext" onclick="next()">
+          ${current < questions.length - 1 ? '次の質問へ' : '結果を見る'}
+        </button>
+      </div>
+    </div>
+  `;
+  updateProgress();
+}
+
+function select(i) {
+  selected[current] = i;
+  document.querySelectorAll('.option').forEach((el,idx) => {
+    el.classList.toggle('selected', idx === i);
+  });
+  document.getElementById('btnNext').classList.add('active');
+  spawnDust(event);
+}
+
+function next() {
+  if (selected[current] === null) return;
+  if (current < questions.length - 1) {
+    current++;
+    render();
+  } else {
+    showResult();
+  }
+}
+
+function updateProgress() {
+  const pct = ((current + 1) / questions.length) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `Question ${current + 1} / ${questions.length}`;
+  document.querySelectorAll('.progress-star').forEach((s, i) => {
+    s.classList.toggle('lit', i < current);
+  });
+}
+
+function showResult() {
+  document.getElementById('quizArea').style.display = 'none';
+  document.getElementById('progressWrap').style.display = 'none';
+  const r = document.getElementById('resultCard');
+  r.classList.add('show');
+  setTimeout(() => launchFireworks(), 300);
+  setTimeout(() => launchFireworks(), 800);
+  setTimeout(() => launchFireworks(), 1300);
+}
+
+function restart() {
+  current = 0;
+  selected = Array(questions.length).fill(null);
+  document.getElementById('quizArea').style.display = '';
+  document.getElementById('progressWrap').style.display = '';
+  document.getElementById('resultCard').classList.remove('show');
+  render();
+}
+
+function openDisney() {
+  window.open('https://www.disneyweddings.jp/dah/', '_blank');
+}
+
+// ===== STARFIELD =====
+function buildStars() {
+  const sf = document.getElementById('starfield');
+  for (let i = 0; i < 160; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      width:${size}px;height:${size}px;
+      --dur:${2+Math.random()*4}s;
+      --delay:${Math.random()*5}s;
+    `;
+    sf.appendChild(s);
+  }
+}
+
+// ===== MAGIC DUST =====
+function spawnDust(e) {
+  const colors = ['#f0d060','#c9a227','#b89fd8','#e8bfcf','#ffffff'];
+  for (let i = 0; i < 8; i++) {
+    const d = document.createElement('div');
+    d.className = 'magic-dust';
+    const angle = (Math.random() * 360) * (Math.PI/180);
+    const dist = 20 + Math.random() * 40;
+    d.style.cssText = `
+      left:${(e.clientX||window.innerWidth/2) + Math.cos(angle)*20}px;
+      top:${(e.clientY||window.innerHeight/2) + Math.sin(angle)*20}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      width:${4+Math.random()*5}px;
+      height:${4+Math.random()*5}px;
+      animation-delay:${Math.random()*0.2}s;
+    `;
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 1200);
+  }
+}
+
+// ===== FIREWORKS =====
+function launchFireworks() {
+  const colors = ['#f0d060','#c9a227','#b89fd8','#e8bfcf','#80c0ff','#ff9faf'];
+  const x = 10 + Math.random() * 80;
+  const y = 5 + Math.random() * 50;
+  const fw = document.createElement('div');
+  fw.className = 'firework';
+  fw.style.cssText = `left:${x}vw;top:${y}vh;`;
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'fw-particle';
+    const angle = (i / 20) * Math.PI * 2;
+    const dist = 40 + Math.random() * 80;
+    p.style.cssText = `
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      --tx:${Math.cos(angle)*dist}px;
+      --ty:${Math.sin(angle)*dist}px;
+      --dur:${0.6+Math.random()*0.6}s;
+      animation-delay:${Math.random()*0.1}s;
+    `;
+    fw.appendChild(p);
+  }
+  document.body.appendChild(fw);
+  setTimeout(() => fw.remove(), 1500);
+}
+
+// ===== CURSOR DUST =====
+document.addEventListener('mousemove', e => {
+  if (Math.random() > 0.92) {
+    const d = document.createElement('div');
+    d.className = 'magic-dust';
+    const colors = ['#f0d060','#c9a227','#b89fd8'];
+    d.style.cssText = `
+      left:${e.clientX}px; top:${e.clientY}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      width:${3+Math.random()*4}px; height:${3+Math.random()*4}px;
+    `;
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 1000);
+  }
+});
+
+buildStars();
+render();
+</script>
+</body>
+</html>
